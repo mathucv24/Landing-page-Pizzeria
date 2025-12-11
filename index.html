@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PizzaFuego - La Auténtica Pizza Italiana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#E31837', 
+                            dark: '#1a1a1a',
+                            light: '#f8f9fa'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-brand-light text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm dark:bg-gray-900/95 border-b border-gray-100 dark:border-gray-800 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <div class="bg-brand-red text-white p-2 rounded-lg shadow-md">
+                        <i class="fa-solid fa-fire-burner text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900 dark:text-white">
+                        PizzaFuego
+                    </span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-brand-red font-medium dark:text-gray-300 dark:hover:text-white transition-colors">Inicio</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-red font-medium dark:text-gray-300 dark:hover:text-white transition-colors">Menú</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-red font-medium dark:text-gray-300 dark:hover:text-white transition-colors">Sucursales</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-red font-medium dark:text-gray-300 dark:hover:text-white transition-colors">Nuestros Ingredientes</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-red font-medium dark:text-gray-300 dark:hover:text-white transition-colors">Nosotros</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-red font-medium dark:text-gray-300 dark:hover:text-white transition-colors">Contacto</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="p-2.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-yellow-300 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-red/50 transition-all shadow-sm" aria-label="Cambiar tema">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+
+                    <button class="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-brand-red focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                alt="Pizza Italiana Auténtica" 
+                class="w-full h-full object-cover object-center"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto mt-16">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6 drop-shadow-lg animate-fade-in-up">
+                La Auténtica Pizza Italiana <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300">Hecha con Pasión</span>
+            </h1>
+            
+            <p class="mt-4 text-lg sm:text-xl md:text-2xl text-gray-200 font-light max-w-3xl mx-auto mb-10 drop-shadow-md">
+                Ingredientes frescos, masa madre y horno de leña tradicional.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#" class="px-8 py-4 bg-brand-red hover:bg-red-700 text-white font-bold text-lg rounded-full transition-all transform hover:scale-105 shadow-lg hover:shadow-brand-red/50 w-full sm:w-auto">
+                    Ver Menú
+                </a>
+                <a href="#" class="px-8 py-4 bg-white hover:bg-gray-100 text-gray-900 font-bold text-lg rounded-full transition-all transform hover:scale-105 shadow-lg w-full sm:w-auto">
+                    Pedir Online
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-white dark:bg-gray-800 transition-colors">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-12 text-gray-900 dark:text-white">Nuestras Especialidades</h2>
+            <div id="pizzas-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <section id="sucursales" class="py-20 px-4 bg-gray-50 dark:bg-gray-900 transition-colors">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brand-red font-semibold tracking-wider uppercase text-sm">Visítanos</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 text-gray-900 dark:text-white">Nuestras Sucursales</h2>
+                <div class="w-24 h-1 bg-brand-red mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Sucursal Centro" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Sabana Grande</h3>
+                        <p class="text-gray-300 mb-2"><i class="fa-solid fa-location-dot text-brand-red mr-2"></i>Av. El Cristo</p>
+                        <p class="text-sm text-gray-400">Lun-Dom: 12:00 PM - 11:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Sucursal Norte" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Plaza Norte</h3>
+                        <p class="text-gray-300 mb-2"><i class="fa-solid fa-location-dot text-brand-red mr-2"></i>Calle Los Pinos 45</p>
+                        <p class="text-sm text-gray-400">Lun-Dom: 11:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+
+                <!-- Sucursal 3 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Sucursal Sur" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-1">Terrazas del Sur</h3>
+                        <p class="text-gray-300 mb-2"><i class="fa-solid fa-location-dot text-brand-red mr-2"></i>Blvd. Costero 890</p>
+                        <p class="text-sm text-gray-400">Jue-Dom: 1:00 PM - 12:00 AM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nuestros Ingredientes -->
+    <section id="ingredientes" class="py-20 bg-white dark:bg-gray-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <!-- Columna Texto -->
+                <div class="lg:w-1/2">
+                    <span class="text-brand-red font-semibold tracking-wider uppercase text-sm">Calidad Premium</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-6 text-gray-900 dark:text-white">El Secreto está en los Ingredientes</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 text-lg leading-relaxed">
+                        No utilizamos atajos. Cada pizza comienza con ingredientes seleccionados a mano cada mañana. Creemos que la comida simple, hecha con productos excepcionales, sabe mejor.
+                    </p>
+                    
+                    <ul class="space-y-6 mt-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-brand-red mt-1">
+                                <i class="fa-solid fa-wheat-awn text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900 dark:text-white">Masa Madre de 72 Horas</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Fermentación lenta para una base ligera, crujiente y fácil de digerir.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-brand-red mt-1">
+                                <i class="fa-solid fa-carrot text-xl"></i> <!-- Usando carrot como proxy de vegetal fresco -->
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900 dark:text-white">Vegetales de Huertos Locales</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Apoyamos a agricultores locales para obtener los productos más frescos de temporada.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-brand-red mt-1">
+                                <i class="fa-solid fa-cheese text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900 dark:text-white">Quesos Importados</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Mozzarella fior di latte y Parmigiano Reggiano traídos directamente de Italia.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna Imágenes -->
+                <div class="lg:w-1/2 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1593560708920-63984dc71a06?auto=format&fit=crop&w=400&q=80" alt="Tomates" class="rounded-2xl shadow-lg transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1621263764228-d31451a24d54?auto=format&fit=crop&w=400&q=80" alt="Harina" class="rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1625244670220-4a87d00f8983?auto=format&fit=crop&w=400&q=80" alt="Albahaca" class="rounded-2xl shadow-lg transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80" alt="Masa" class="rounded-2xl shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros (Historia) -->
+    <section id="nosotros" class="relative py-20 bg-gray-900 text-white overflow-hidden">
+        <!-- Fondo Decorativo -->
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-800/80 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-gray-700 shadow-2xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Nuestra Historia</h2>
+                    <p class="text-brand-red font-medium text-lg">Tradición Familiar desde 1995</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                            Todo comenzó en un pequeño garaje con un horno de leña construido a mano por el Nonno Giovanni. Su sueño era simple: traer el verdadero sabor de Nápoles a nuestro vecindario.
+                        </p>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                            "PizzaFuego" nació no solo del calor del horno, sino del fuego de la pasión que ponemos en cada receta. A lo largo de los años, hemos crecido, pero nuestra esencia sigue intacta: masa fresca, paciencia y amor.
+                        </p>
+                        <div class="mt-8">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Signature_sample.svg" alt="Firma Giovanni" class="h-12 invert opacity-70">
+                            <p class="text-sm text-gray-500 mt-2">Giovanni Rossi, Fundador</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-brand-red rounded-full opacity-20 blur-2xl"></div>
+                        <img src="https://images.unsplash.com/photo-1542834323-5db597813696?auto=format&fit=crop&w=800&q=80" alt="Chef Pizzero" class="relative rounded-xl shadow-2xl border-4 border-gray-700 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Contáctanos</h2>
+                <p class="text-gray-600 dark:text-gray-400">¿Tienes hambre o alguna pregunta? Estamos aquí para servirte.</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Info Contacto -->
+                <div class="bg-brand-red text-white p-10 md:w-2/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Información</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-phone text-xl opacity-80"></i>
+                                <span>+52 (55) 1234-5678</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-envelope text-xl opacity-80"></i>
+                                <span>hola@pizzafuego.com</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-clock text-xl opacity-80"></i>
+                                <span>Lun - Dom: 11am - 11pm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10 md:mt-0">
+                        <p class="text-sm opacity-80 mb-4">Síguenos en redes:</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-brand-red transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-brand-red transition-all"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-brand-red transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="p-10 md:w-3/5">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre</label>
+                                <input type="text" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition-all" placeholder="Tu nombre">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Teléfono</label>
+                                <input type="tel" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition-all" placeholder="Tu teléfono">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Asunto</label>
+                            <select class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition-all">
+                                <option>Hacer un Pedido</option>
+                                <option>Reserva de Mesa</option>
+                                <option>Duda o Sugerencia</option>
+                                <option>Franquicias</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mensaje</label>
+                            <textarea rows="4" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition-all" placeholder="¿Cómo podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="button" onclick="alert('¡Gracias! Tu mensaje ha sido enviado. Te contactaremos pronto.')" class="w-full bg-brand-red hover:bg-red-700 text-white font-bold py-3 rounded-lg transition-all shadow-lg hover:shadow-brand-red/40 transform hover:-translate-y-1">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Simple -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                     <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-fire-burner text-brand-red text-xl"></i>
+                        <span class="font-bold text-2xl">PizzaFuego</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm">
+                        Llevando la auténtica tradición italiana a tu mesa desde 1995. Ingredientes frescos, horno de leña y mucha pasión.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-200">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-brand-red transition-colors">Inicio</a></li>
+                        <li><a href="#menu" class="hover:text-brand-red transition-colors">Menú</a></li>
+                        <li><a href="#sucursales" class="hover:text-brand-red transition-colors">Sucursales</a></li>
+                        <li><a href="#nosotros" class="hover:text-brand-red transition-colors">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-200">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Aviso Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© 2023 PizzaFuego. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para el Modo Oscuro -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
