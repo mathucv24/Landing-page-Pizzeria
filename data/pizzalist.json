@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "Fuego Clásica",
+        "ingredients": "Salsa Napolitana, Queso Mozzarella, Albahaca Fresca",
+        "price": "12.50",
+        "image": "/assets/PizzaHero.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Margarita Suprema",
+        "ingredients": "Tomate Fresco, Mozzarella de Búfala, Albahaca",
+        "price": "11.00",
+        "image": "https://placehold.co/600x400/333/FFF?text=Margarita+Suprema"
+    },
+    {
+        "id": 3,
+        "name": "BBQ Pollo",
+        "ingredients": "Pollo a la Parrilla, Cebolla Roja, Salsa BBQ",
+        "price": "14.00",
+        "image": "https://placehold.co/600x400/444/FFF?text=BBQ+Pollo"
+    },
+    {
+        "id": 4,
+        "name": "Veggie Jardín",
+        "ingredients": "Brócoli, Tomate Cherry, Espinacas, Aceitunas",
+        "price": "13.50",
+        "image": "https://placehold.co/600x400/555/FFF?text=Veggie+Jardin"
+    },
+    {
+        "id": 5,
+        "name": "Cuatro Quesos",
+        "ingredients": "Mozzarella, Gorgonzola, Parmesano, Provolone",
+        "price": "13.00",
+        "image": "https://placehold.co/600x400/666/FFF?text=Cuatro+Quesos"
+    },
+    {
+        "id": 6,
+        "name": "Diablo Picante",
+        "ingredients": "Salami Picante, Jalapeños, Guindilla",
+        "price": "14.50",
+        "image": "https://placehold.co/600x400/777/FFF?text=Diablo+Picante"
+    }
+]
